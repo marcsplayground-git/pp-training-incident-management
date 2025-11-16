@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<EntityRelationships xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <EntityRelationship Name="business_unit_trg_incident" />
+  <EntityRelationship Name="lk_trg_incident_createdby" />
+  <EntityRelationship Name="lk_trg_incident_modifiedby" />
+  <EntityRelationship Name="owner_trg_incident" />
+  <EntityRelationship Name="team_trg_incident" />
+  <EntityRelationship Name="user_trg_incident" />
+</EntityRelationships>

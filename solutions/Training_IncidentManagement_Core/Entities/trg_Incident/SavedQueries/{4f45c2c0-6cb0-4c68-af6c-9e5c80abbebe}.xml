@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{4f45c2c0-6cb0-4c68-af6c-9e5c80abbebe}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="trg_title" select="1" icon="1" preview="1">
+        <row name="result" id="trg_incidentid">
+          <cell name="trg_title" width="300" />
+          <cell name="trg_severity" width="100" />
+          <cell name="trg_status" width="100" />
+          <cell name="trg_reportedon" width="112" />
+          <cell name="createdon" width="105" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="trg_incident">
+          <attribute name="trg_incidentid" />
+          <attribute name="trg_title" />
+          <attribute name="createdon" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="trg_severity" />
+          <attribute name="trg_status" />
+          <attribute name="trg_reportedon" />
+          <attribute name="createdon" />
+          <order attribute="trg_reportedon" descending="true" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Incidents" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>
