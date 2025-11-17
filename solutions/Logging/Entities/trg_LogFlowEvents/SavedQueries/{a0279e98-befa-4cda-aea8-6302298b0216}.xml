@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{a0279e98-befa-4cda-aea8-6302298b0216}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="trg_message" select="1" icon="1" preview="1">
+        <row name="result" id="trg_logfloweventsid">
+          <cell name="trg_flowname" width="106" />
+          <cell name="trg_severity" width="100" />
+          <cell name="trg_message" width="300" />
+          <cell name="trg_contextreference" width="145" />
+          <cell name="trg_occuredon" width="109" />
+          <cell name="createdon" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="trg_logflowevents">
+          <attribute name="trg_logfloweventsid" />
+          <attribute name="trg_message" />
+          <attribute name="createdon" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="trg_flowname" />
+          <attribute name="trg_severity" />
+          <attribute name="trg_contextreference" />
+          <attribute name="trg_occuredon" />
+          <order attribute="trg_occuredon" descending="true" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Log - Flow Events" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

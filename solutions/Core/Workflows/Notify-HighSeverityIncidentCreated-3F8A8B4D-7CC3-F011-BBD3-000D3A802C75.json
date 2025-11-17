@@ -1,0 +1,131 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "cr1b4_sharedoffice365_cfd82"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      },
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "cr1b4_sharedcommondataserviceforapps_e3b2e"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_row_is_added,_modified_or_deleted": {
+          "metadata": {
+            "operationMetadataId": "06e3520c-2b69-4ec7-86e4-dc38a8a8b154"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 1,
+              "subscriptionRequest/entityname": "trg_incident",
+              "subscriptionRequest/scope": 4
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "conditions": [
+            {
+              "expression": "@equals(triggerOutputs()?['body/_trg_severity_label'], 'High')"
+            }
+          ]
+        }
+      },
+      "actions": {
+        "Try": {
+          "actions": {
+            "Send_an_email_(V2)": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "6bee68f9-6578-4aef-a1c7-1481a099d217"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_office365",
+                  "operationId": "SendEmailV2",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                },
+                "parameters": {
+                  "emailMessage/To": "admin@marcjasonyu.com",
+                  "emailMessage/Subject": "🚨 High Severity Incident Created: @{triggerOutputs()?['body/Title']}",
+                  "emailMessage/Body": "<p>A new High severity incident has been created.<br>\n<br>\nTitle: @{triggerOutputs()?['body/Title']}<br>\nSeverity: High<br>\nReported On: @{triggerOutputs()?['body/trg_reportedon']}<br>\nCategory: @{triggerOutputs()?['body/_trg_category_value@OData.Community.Display.V1.FormattedValue']}<br>\n<br>\nPlease review immediately.</p>",
+                  "emailMessage/Importance": "Normal"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Catch": {
+              "actions": {
+                "Run_a_Child_Flow": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "639c7b3d-0435-40fc-a114-85ef63f6e08e"
+                  },
+                  "type": "Workflow",
+                  "inputs": {
+                    "host": {
+                      "workflowReferenceName": "85383d93-88c3-f011-bbd3-000d3a802c75"
+                    },
+                    "body": {
+                      "text": "Notify - High Severity Incident Created",
+                      "text_1": "Error",
+                      "text_2": "Flow failed when processing high severity incident",
+                      "text_3": "@triggerOutputs()?['body/trg_incidentid']"
+                    }
+                  }
+                }
+              },
+              "runAfter": {
+                "Send_an_email_(V2)": [
+                  "TimedOut",
+                  "Skipped",
+                  "Failed"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "c674076f-d0cd-4bf5-b625-e62bf175cbdd"
+              },
+              "type": "Scope"
+            }
+          },
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "85eef379-7961-4fce-8b45-44765bd26ff2"
+          },
+          "type": "Scope"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

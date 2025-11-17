@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{04e009ca-bdba-4b4d-ad12-b6eebfca79aa}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="trg_message" select="1" icon="1" preview="1">
+        <row name="result" id="trg_logfloweventsid">
+          <cell name="trg_message" width="300" />
+          <cell name="createdon" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>1</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="trg_logflowevents">
+          <attribute name="trg_logfloweventsid" />
+          <attribute name="trg_message" />
+          <attribute name="createdon" />
+          <order attribute="trg_message" descending="false" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Log - Flow Events Advanced Find View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{0b821b18-61d1-40f8-9974-117536134102}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="trg_message" select="1" icon="1" preview="1">
+        <row name="result" id="trg_logfloweventsid">
+          <cell name="trg_message" width="300" />
+          <cell name="createdon" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="trg_logflowevents">
+          <attribute name="trg_logfloweventsid" />
+          <attribute name="trg_message" />
+          <attribute name="createdon" />
+          <order attribute="trg_message" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="1" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Inactive Log - Flow Events" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>
